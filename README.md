@@ -2,6 +2,26 @@
 
 This directory contains datasets, manual evaluations, translation outputs (runs), and LLM-as-a-judge assessments for evaluating wordplay and pun translations.
 
+## Puns Lost in Translation
+
+This repository accompanies *Puns Lost in Translation: A Location-Based Measure and Benchmark for English–French Pun Translation*. It provides an annotated corpus and tools for evaluating whether a French translation preserves the meaning of an English pun and contains wordplay. The proposed location-based measure reports the percentage of translations that match an annotated wordplay-bearing word or phrase in at least one French reference for the same English pun.
+
+### Main findings
+
+- **The location-based measure tracked human rankings.** Its run-level Spearman correlation with manually judged translation success was **0.95** on the 2023 evaluation set and **0.87** across all 2025 runs.
+- **BLEU reversed the human ranking of humor-aware and literal MT.** On the 2023 evaluation set, human evaluators judged **77.2%** of humor-aware translations successful, compared with **35.8%** for literal MT. The location-based measure ranked humor-aware MT higher (**50.81% vs. 43.97%**), while BLEU favored literal MT (**37.38 vs. 27.37**).
+- **LLM judges overdetected wordplay.** Human annotators identified wordplay in **44%** of the evaluated 2025 translations. The four LLM judges labeled **64–94%** as containing wordplay, with detection accuracy ranging from **49% to 70%**.
+- **Holistic judgments struggled to identify successful translations.** On the 2025 set, only 28% of translations were manually judged successful. Asked whether each output was a “good translation,” Gemini reached 70% accuracy, GPT 69%, Qwen 63%, and Llama 72%. Always answering *No* also yielded 72%.
+- **Detecting wordplay and judging translation quality is a challenge for LLM judges.** On the 2023 human oracle set, the four judges detected wordplay in **87–97%** of translations, yet rated only **3–43%** as good translations. Human evaluators judged every oracle translation successful.
+- **The judges differed in how they ranked human and literal translations.** Gemini rated **42%** of oracle translations and **27%** of literal translations as good. GPT showed a similar preference (**35% vs. 22%**). Qwen rated the two sets almost identically (**43% vs. 44%**), and Llama accepted **3%** of each.
+- **Meaning preservation was difficult to assess.** Although all oracle translations were manually judged to preserve the source meaning, Gemini, GPT, and Qwen assigned full preservation to only **37%, 38%, and 31%**, respectively. Llama labeled **100%** as *partially preserved* under the one-token decoding setup.
+- **GEMBA-MQM ranked the humor-aware MT system above the human oracle.** Both backbones gave DSGT higher quality scores than the oracle: **74.9 vs. 57.4** with GPT and **82.0 vs. 75.6** with Gemini. Human success rates ranked them in the opposite order (**77.2% vs. 100%**).
+
+
+### Repository contents
+
+The public release includes a subset of the English–French corpus, LLM-as-a-judge results, implementations of the location-based measure and baselines, and usage examples. Additional data are reserved for ongoing research and future editions of the CLEF JOKER shared task. Researchers may request access by contacting the authors.
+
 ## Directory Structure
 
 ```text
